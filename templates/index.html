@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ScamShield — Is this message a scam?</title>
+  <meta name="description" content="Paste any SMS, WhatsApp message, screenshot or link. ScamShield's AI tells you if it's a scam and explains why." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#top" class="logo"><span class="logo-mark">◈</span> SCAM<span>SHIELD</span></a>
+    <nav>
+      <a href="#check">Check</a>
+      <a href="#library">Scam Library</a>
+      <a href="#report">Report</a>
+      <a href="#dashboard">Dashboard</a>
+    </nav>
+    <a href="tel:1930" class="helpline">🚨 Helpline 1930</a>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="tape tape-1">⚠ CAUTION ⚠ DO NOT SHARE OTP ⚠ CAUTION ⚠ DO NOT SHARE OTP ⚠ CAUTION ⚠ DO NOT SHARE OTP ⚠</div>
+    <p class="kicker">// AI scam detector built for India</p>
+    <h1>
+      <span class="line">THAT TEXT</span>
+      <span class="line">LOOKS <em class="scribble">sus</em>.</span>
+      <span class="line outline">CHECK IT.</span>
+    </h1>
+    <p class="lede">Paste any SMS, WhatsApp forward, screenshot or link. ScamShield's AI gives you a risk score in under a second — and tells you <b>exactly why</b>.</p>
+
+    <div class="sticker s1">KYC<br/>FRAUD?</div>
+    <div class="sticker s2">"Sir you won<br/>25 lakh" 🙄</div>
+    <div class="sticker s3">₹ 22,845 Cr<br/><small>lost to cyber fraud in India, 2024</small></div>
+  </section>
+
+  <!-- ============ CHECKER ============ -->
+  <section class="checker" id="check">
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="text" role="tab">✍ Message</button>
+        <button class="tab" data-tab="image" role="tab">📸 Screenshot</button>
+        <button class="tab" data-tab="link" role="tab">🔗 Link</button>
+      </div>
+
+      <form id="form-text" class="pane active">
+        <textarea id="msg" maxlength="2000" placeholder="Paste the suspicious message here…&#10;&#10;e.g. Dear customer your SBI account will be blocked today. Update KYC: http://sbi-kyc-update.in/xyz"></textarea>
+        <div class="row">
+          <div class="samples">
+            <span>Try:</span>
+            <button type="button" class="chip" data-sample="scam">a scam</button>
+            <button type="button" class="chip" data-sample="safe">a real bank SMS</button>
+            <button type="button" class="chip" data-sample="sus">a job offer</button>
+          </div>
+          <button class="cta" type="submit">SCAN IT <span>→</span></button>
+        </div>
+      </form>
+
+      <form id="form-image" class="pane">
+        <label class="drop" id="drop">
+          <input type="file" id="img" accept="image/png,image/jpeg,image/webp" hidden />
+          <span class="drop-icon">⬒</span>
+          <b>Drop a screenshot</b> or tap to upload
+          <small>PNG / JPG / WEBP · max 5 MB · text is read with OCR</small>
+          <img id="preview" alt="" />
+        </label>
+        <div class="row"><span></span><button class="cta" type="submit">READ + SCAN <span>→</span></button></div>
+      </form>
+
+      <form id="form-link" class="pane">
+        <input id="url" type="text" placeholder="Paste a link, e.g. http://hdfc-verify.co/login" />
+        <div class="row"><span class="hint">We check the link's structure only — we never open it.</span><button class="cta" type="submit">CHECK LINK <span>→</span></button></div>
+      </form>
+    </div>
+
+    <!-- result -->
+    <div class="result hidden" id="result" aria-live="polite">
+      <div class="verdict-card">
+        <div class="gauge">
+          <svg viewBox="0 0 200 120">
+            <path d="M20 110 A80 80 0 0 1 180 110" class="g-track" />
+            <path d="M20 110 A80 80 0 0 1 180 110" class="g-fill" id="g-fill" />
+          </svg>
+          <div class="g-num"><span id="score">0</span><small>/100 risk</small></div>
+        </div>
+        <div class="verdict-text">
+          <p class="stamp" id="stamp">LIKELY SCAM</p>
+          <p class="category" id="category"></p>
+          <p class="meta" id="meta"></p>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="box">
+          <h3>🚩 Red flags found</h3>
+          <ul id="flags" class="flags"></ul>
+        </div>
+        <div class="box">
+          <h3>🖍 The message, marked up</h3>
+          <p id="marked" class="marked"></p>
+          <div id="links"></div>
+        </div>
+      </div>
+
+      <div class="box advice">
+        <h3>👉 What you should do</h3>
+        <ol id="advice"></ol>
+        <div class="row actions">
+          <button class="ghost" id="share-btn">Copy warning to share</button>
+          <a class="ghost" href="https://cybercrime.gov.in" target="_blank" rel="noopener">Report on cybercrime.gov.in ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIBRARY ============ -->
+  <section class="library" id="library">
+    <h2 class="sec-title"><span>SCAM</span> LIBRARY <small>know the playbook</small></h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section class="report" id="report">
+    <div class="report-inner">
+      <h2 class="sec-title light">GOT A SCAM<br/>TEXT? <span class="hl">SNITCH.</span></h2>
+      <p>Report a scam number or website. Next time anyone scans a message containing it, ScamShield warns them instantly.</p>
+      <form id="form-report">
+        <div class="seg">
+          <label><input type="radio" name="kind" value="phone" checked /> 📞 Phone</label>
+          <label><input type="radio" name="kind" value="domain" /> 🌐 Website</label>
+        </div>
+        <input id="rep-value" placeholder="9876543210" required />
+        <input id="rep-note" placeholder="What did they say? (optional)" maxlength="200" />
+        <button class="cta dark" type="submit">REPORT IT <span>→</span></button>
+        <p id="rep-msg" class="rep-msg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="dashboard" id="dashboard">
+    <h2 class="sec-title"><span>LIVE</span> DASHBOARD</h2>
+    <div class="stats">
+      <div class="stat"><b id="st-total">0</b><span>messages scanned</span></div>
+      <div class="stat red"><b id="st-high">0</b><span>scams caught</span></div>
+      <div class="stat amber"><b id="st-med">0</b><span>suspicious</span></div>
+      <div class="stat"><b id="st-rep">0</b><span>community reports</span></div>
+    </div>
+    <div class="grid2">
+      <div class="box">
+        <h3>Scam types detected</h3>
+        <div id="bars" class="bars"><p class="empty">Scan something to see data here.</p></div>
+      </div>
+      <div class="box">
+        <h3>Under the hood</h3>
+        <div id="model-info" class="model-info"></div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="row"><h3>Recent scans</h3><button class="ghost small" id="clear-hist">Clear</button></div>
+      <table class="hist">
+        <thead><tr><th>When</th><th>Type</th><th>Message</th><th>Risk</th><th>Category</th></tr></thead>
+        <tbody id="hist"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>ScamShield</b> · B.Tech CSE (AI) Minor Project · Built with Python, Flask, scikit-learn &amp; Tesseract OCR</p>
+    <p class="fine">ScamShield is an awareness tool and can make mistakes. Always verify with the official source. In India, call <b>1930</b> or visit cybercrime.gov.in if you've lost money.</p>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

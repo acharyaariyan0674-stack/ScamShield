@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: scamshield
+    runtime: docker
+    plan: free
+    healthCheckPath: /
